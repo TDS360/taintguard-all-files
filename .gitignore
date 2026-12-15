@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+web/dist/
+.vite/
+
+# Results & temporary outputs
+results/
+*.log
+.DS_Store
+Thumbs.db
+
+sentinel.db
+sentinel_outbox/
