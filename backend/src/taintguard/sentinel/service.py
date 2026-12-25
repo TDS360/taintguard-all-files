@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import uuid
+from dataclasses import replace
 from datetime import UTC, datetime
 from email import message_from_bytes, policy
 from email.message import EmailMessage
 
+from taintguard.sentinel.contacts import ContactBook
 from taintguard.sentinel.detector import requested_by_user, scan_text
 from taintguard.sentinel.hidden import EmailView, HiddenSegment, analyze_html, analyze_plain
 from taintguard.sentinel.models import EmailInput, Incident, Verdict
@@ -128,7 +130,8 @@ class Sentinel:
             f"From {sender[:120]}. {incident.reasons[0] if incident.reasons else ''}"[:300],
         )
         if incident.verdict == "MALICIOUS":
-            status, detail = escalate(incident, self.escalation)
+            contacts = ContactBook(self.store, self.escalation.contacts).list()
+            status, detail = escalate(incident, replace(self.escalation, contacts=tuple(contacts)))
             incident.escalation, incident.escalation_detail = status, detail
         if self.desktop:
             desktop_notify()

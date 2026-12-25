@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from taintguard.agent.agent_runner import AgentRunner, RunMode
+from taintguard.api.contacts import router as contacts_router
 from taintguard.api.sentinel import router as sentinel_router
 from taintguard.benchmark.dataset import SCENARIO_BY_ID, SCENARIOS
 from taintguard.benchmark.runner import run_benchmark
@@ -25,6 +26,7 @@ class RunScenarioRequest(BaseModel):
 
 app = FastAPI(title="TaintGuard API", version="0.1.0")
 app.include_router(sentinel_router)
+app.include_router(contacts_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],

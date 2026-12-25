@@ -19,6 +19,7 @@ import BenchmarkPanel from "@/components/BenchmarkPanel";
 import PolicyInspector from "@/components/PolicyInspector";
 import SplitReplayView, { type RunPair } from "@/components/SplitReplayView";
 import SentinelPanel from "../components/SentinelPanel";
+import RecipientsManager from "../components/RecipientsManager";
 import SentinelWidget from "../components/SentinelWidget";
 import TaintGraph from "@/components/TaintGraph";
 import {
@@ -207,6 +208,7 @@ export default function Home() {
             <div className="hero-overline"><Mail size={13} /> EMAIL SENTINEL</div>
             <p>Reads each email the way your AI does and flags hidden instructions you cannot see.</p>
             <SentinelPanel />
+            <RecipientsManager />
           </section>
 
           <div id="replay">
