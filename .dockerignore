@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/out
+**/.venv
+**/.env
+**/.env.*
+**/__pycache__
+**/*.db
+**/sentinel_outbox
