@@ -1,0 +1,12 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: taintguard
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MOCK_LLM
+        value: "true"
+      - key: TG_ADMIN_KEY
+        generateValue: true
