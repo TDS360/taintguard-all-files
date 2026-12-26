@@ -6,8 +6,4 @@
 **/.env.*
 **/__pycache__
 **/*.db
-<<<<<<< HEAD
 **/sentinel_outbox
-=======
-**/sentinel_outbox
->>>>>>> b3445856f1b64b26557a170f730e6a93de587509
